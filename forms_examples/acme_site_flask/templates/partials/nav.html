@@ -1,0 +1,19 @@
+{# url_for('name') builds the URL from the route function's name, so links never break if a URL changes. #}
+{% set links = [
+	('index',       'bi-house',         'Home'),
+	('mission',     'bi-box2-heart',    'Our Mission'),
+	('products',    'bi-basket3',       'Products'),
+	('history',     'bi-rewind',        'History'),
+	('forms_index', 'bi-ui-checks',     'Forms Lab'),
+	('contact',     'bi-chat-square',   'Contact Us'),
+] %}
+<nav>
+	{% for endpoint, icon, label in links %}
+		{% if endpoint == 'forms_index' %}
+			{% set current = request.endpoint == 'forms_index' or (request.endpoint in lesson_endpoints and request.endpoint != 'contact') %}
+		{% else %}
+			{% set current = request.endpoint == endpoint %}
+		{% endif %}
+		<a href="{{ url_for(endpoint) }}"{% if current %} aria-current="page"{% endif %}><i class="bi {{ icon }}"></i> {{ label }}</a>
+	{% endfor %}
+</nav>

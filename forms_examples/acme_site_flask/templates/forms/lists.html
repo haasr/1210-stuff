@@ -1,0 +1,67 @@
+{% extends "lesson.html" %}
+{% block intro %}
+<p>
+	A <code>&lt;select&gt;</code> offers predefined choices. The text between the <code>&lt;option&gt;</code> tags is what
+	the user <em>sees</em>. The option's <code>value</code> is what gets <em>submitted</em>.
+	A <code>&lt;textarea&gt;</code> collects several lines of text. This form uses <code>method="post"</code>.
+</p>
+{% endblock %}
+
+{% block form %}
+<form action="{{ url_for('lists') }}" method="post" class="simple-form">
+	<p>
+		<label for="state">State <small>(one option is <code>selected</code>)</small></label>
+		<select name="state" id="state">
+			<option value="TN" selected>Tennessee</option>
+			<option value="VA">Virginia</option>
+			<option value="NC">North Carolina</option>
+		</select>
+	</p>
+
+	<p>
+		<label for="level">Experience level <small>(required)</small></label>
+		<select name="level" id="level" required>
+			<option value="">-- choose one --</option>
+			<option value="beginner">Beginner</option>
+			<option value="intermediate">Intermediate</option>
+			<option value="advanced">Advanced</option>
+		</select>
+	</p>
+
+	<p>
+		<label for="interests">Interests <small>(<code>multiple</code>, <code>size="4"</code>; hold Ctrl or Cmd to pick several)</small></label>
+		<select name="interests" id="interests" multiple size="4">
+			<option value="html">HTML</option>
+			<option value="css">CSS</option>
+			<option value="js">JavaScript</option>
+			<option value="python">Python</option>
+			<option value="design">Design</option>
+		</select>
+	</p>
+
+	<p>
+		<label for="comments">Comments <small>(rows 4, cols 40, maxlength 200)</small></label>
+		<textarea name="comments" id="comments" rows="4" cols="40" maxlength="200">Type your comments here.</textarea>
+	</p>
+
+	<p>
+		<label for="policy">Policy <small>(readonly textarea)</small></label>
+		<textarea name="policy" id="policy" rows="2" cols="40" readonly>Be kind. Be curious.</textarea>
+	</p>
+
+	<p>
+		<input type="submit" value="Send">
+		<input type="reset" value="Clear">
+	</p>
+</form>
+{% endblock %}
+
+{% block notes %}
+<ul>
+	<li>Choose "North Carolina". The pop-up shows <code>state = NC</code>: the <em>value</em>, not the visible text.</li>
+	<li>"-- choose one --" has <code>value=""</code>, and together with <code>required</code> it forces a real choice.</li>
+	<li><code>size="4"</code> turns the drop-down into a scrolling list showing 4 rows. <code>multiple</code> allows more than one selection, and each selected value is sent under the same name.</li>
+	<li>The default text of a <code>&lt;textarea&gt;</code> goes <em>between</em> its tags, not in a <code>value</code> attribute.</li>
+	<li>The address bar is unchanged after submitting, because the method is POST.</li>
+</ul>
+{% endblock %}

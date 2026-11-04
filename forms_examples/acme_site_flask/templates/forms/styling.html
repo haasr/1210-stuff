@@ -1,0 +1,57 @@
+{% extends "lesson.html" %}
+{% block head %}
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/styling-demo.css') }}">
+{% endblock %}
+
+{% block intro %}
+<p>
+	Browsers give inputs a plain default look. With CSS you can change it: borders, rounded corners, padding,
+	colors, and even how an input looks while it is <em>focused</em> or <em>invalid</em>.
+	Each field below uses a different class from the stylesheet printed at the bottom of this page.
+</p>
+{% endblock %}
+
+{% block form %}
+<form action="{{ url_for('styling') }}" method="post" class="simple-form">
+	<p>
+		<label for="s1">Default <code>(no class)</code></label>
+		<input type="text" name="s1" id="s1" placeholder="Browser default">
+	</p>
+	<p>
+		<label for="s2">Rounded <code>class="tb-rounded"</code></label>
+		<input type="text" name="s2" id="s2" class="tb-rounded" placeholder="Padding, border and radius">
+	</p>
+	<p>
+		<label for="s3">Underline only <code>class="tb-underline"</code></label>
+		<input type="text" name="s3" id="s3" class="tb-underline" placeholder="Just a bottom border">
+	</p>
+	<p>
+		<label for="s4">Focus glow <code>class="tb-focus"</code></label>
+		<input type="text" name="s4" id="s4" class="tb-focus" placeholder="Click in me">
+	</p>
+	<p>
+		<label for="s5">Styled placeholder <code>class="tb-placeholder"</code></label>
+		<input type="text" name="s5" id="s5" class="tb-placeholder" placeholder="Italic, spaced-out hint">
+	</p>
+	<p>
+		<label for="s6">Live validation <code>class="tb-validate"</code></label>
+		<input type="email" name="s6" id="s6" class="tb-validate" placeholder="you@example.com" required>
+	</p>
+	<p>
+		<input type="submit" value="Send">
+		<input type="reset" value="Clear">
+	</p>
+</form>
+
+<h2 class="text-secondary">The stylesheet: <code>static/css/styling-demo.css</code></h2>
+<pre class="code-block">{{ demo_css }}</pre>
+{% endblock %}
+
+{% block notes %}
+<ul>
+	<li>Same <code>&lt;input&gt;</code> tag everywhere. Only the <code>class</code> attribute changes, and CSS does the rest.</li>
+	<li><code>:focus</code> styles an input while the cursor is in it. <code>::placeholder</code> styles the hint text.</li>
+	<li>For the last field, type <code>abc</code>, then a real email address. The border color follows <code>:invalid</code> and <code>:valid</code>, which the browser decides from <code>type="email"</code> and <code>required</code>.</li>
+	<li>Styling changes how the input <em>looks</em>. What the server receives is identical for all six.</li>
+</ul>
+{% endblock %}

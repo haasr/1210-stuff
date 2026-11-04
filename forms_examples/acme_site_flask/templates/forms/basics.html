@@ -1,0 +1,40 @@
+{% extends "lesson.html" %}
+{% block intro %}
+<p>
+	Every form is one <code>&lt;form&gt;</code> element with two key attributes:
+	<code>action</code> (the URL that receives the data) and <code>method</code>
+	(<code>get</code> or <code>post</code>). Each field needs a <code>name</code>, and each
+	<code>&lt;label&gt;</code>'s <code>for</code> matches its input's <code>id</code>.
+</p>
+<p>Fill it in, press Send, then look at the <strong>address bar</strong> after the pop-up closes.</p>
+{% endblock %}
+
+{% block form %}
+<form action="{{ url_for('basics') }}" method="get" class="simple-form">
+	<p>
+		<label for="fname">First name:</label>
+		<input type="text" name="fname" id="fname">
+	</p>
+	<p>
+		<label for="lname">Last name:</label>
+		<input type="text" name="lname" id="lname">
+	</p>
+	<p>
+		<label for="nickname">Nickname (this input has an <code>id</code> but <strong>no</strong> <code>name</code>):</label>
+		<input type="text" id="nickname">
+	</p>
+	<p>
+		<input type="submit" value="Send">
+		<input type="reset" value="Clear">
+	</p>
+</form>
+{% endblock %}
+
+{% block notes %}
+<ul>
+	<li>The <code>method</code> is <code>get</code>, so your answers appear in the URL after a <code>?</code>, as <code>name=value</code> pairs joined by <code>&amp;</code>. You could bookmark that URL.</li>
+	<li>Click the words "First name:". The cursor jumps into the box because the label's <code>for="fname"</code> matches the input's <code>id="fname"</code>.</li>
+	<li>The nickname never reaches the server. Without a <code>name</code>, the browser has nothing to call it.</li>
+	<li><strong>Clear</strong> (reset) restores the fields without contacting the server at all.</li>
+</ul>
+{% endblock %}

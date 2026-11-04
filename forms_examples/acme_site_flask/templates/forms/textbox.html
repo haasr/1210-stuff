@@ -1,0 +1,47 @@
+{% extends "lesson.html" %}
+{% block intro %}
+<p>
+	A text input accepts many attributes that change how it behaves. Try to break each rule:
+	submit it empty, type past the limit, and click into the greyed-out box.
+</p>
+{% endblock %}
+
+{% block form %}
+<form action="{{ url_for('textbox') }}" method="get" class="simple-form">
+	<p>
+		<label for="username">Username <small>(required, autofocus, maxlength 15)</small></label>
+		<input type="text" name="username" id="username" placeholder="Enter username"
+		       size="20" maxlength="15" autofocus required>
+	</p>
+	<p>
+		<label for="display">Display name <small>(has a default value)</small></label>
+		<input type="text" name="display" id="display" value="Student">
+	</p>
+	<p>
+		<label for="zip">ZIP code <small>(size 5, maxlength 5)</small></label>
+		<input type="text" name="zip" id="zip" size="5" maxlength="5">
+	</p>
+	<p>
+		<label for="course">Course <small>(readonly)</small></label>
+		<input type="text" name="course" id="course" value="CSCI 1210" readonly>
+	</p>
+	<p>
+		<label for="acct">Account ID <small>(disabled)</small></label>
+		<input type="text" name="acct" id="acct" value="12345" disabled>
+	</p>
+	<p>
+		<input type="submit" value="Send">
+		<input type="reset" value="Clear">
+	</p>
+</form>
+{% endblock %}
+
+{% block notes %}
+<ul>
+	<li><code>autofocus</code>: the cursor was already in "Username" when the page loaded.</li>
+	<li><code>required</code>: the browser refuses to submit until it is filled in. The server is never contacted.</li>
+	<li><code>maxlength</code> stops typing at a limit. <code>size</code> only changes how wide the box <em>looks</em>, in characters. You can still type more.</li>
+	<li><code>placeholder</code> is a hint that disappears when you type. <code>value</code> is real text that <em>is</em> submitted.</li>
+	<li><code>readonly</code> can't be edited but <strong>is</strong> submitted. <code>disabled</code> can't be edited and <strong>is not</strong> submitted. Check the pop-up: "acct" is missing.</li>
+</ul>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{#
+	Shared layout for every form lesson. A lesson page only fills in the
+	blocks: intro, form, notes. Everything else is re-used from here.
+#}
+{% block title %}{{ lesson.title }} - Acme Forms Lab{% endblock %}
+
+{% block content %}
+<section class="form-container">
+	<p class="lesson-step">Lesson {{ lesson_number }} of {{ lessons|length }}</p>
+	<h1 class="text-primary">{{ lesson.title }}</h1>
+
+	<div class="lesson-intro">{% block intro %}{% endblock %}</div>
+
+	{% block form %}{% endblock %}
+
+	<aside class="notice-box">
+		<h2 class="text-secondary">What to notice</h2>
+		{% block notes %}{% endblock %}
+	</aside>
+
+	<details class="controller-peek">
+		<summary>Peek at the controller: the Python code that served this page</summary>
+		<pre>{{ controller_source }}</pre>
+	</details>
+
+	<div class="lesson-nav">
+		{% if prev_lesson %}
+			<a href="{{ url_for(prev_lesson.endpoint) }}">&laquo; {{ prev_lesson.title }}</a>
+		{% else %}
+			<a href="{{ url_for('forms_index') }}">&laquo; Lesson list</a>
+		{% endif %}
+		{% if next_lesson %}
+			<a href="{{ url_for(next_lesson.endpoint) }}">{{ next_lesson.title }} &raquo;</a>
+		{% endif %}
+	</div>
+</section>
+
+{% include "partials/received_modal.html" %}
+{% endblock %}
+
+{% block scripts %}
+	<script src="{{ url_for('static', filename='js/modal.js') }}"></script>
+	{% if received %}
+	<script>openModal("received-modal");</script>
+	{% endif %}
+{% endblock %}

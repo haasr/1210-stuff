@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<!-- Without this line, phones pretend to be a wide desktop screen and shrink the page -->
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>{% block title %}Acme, Inc.{% endblock %}</title>
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+	<link rel="stylesheet" href="{{ url_for('static', filename='css/forms.css') }}">
+	{% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}bg-geometric-1{% endblock %}">
+	{# Re-used pieces: edit one file, every page changes (like PHP's include) #}
+	{% include "partials/banner.html" %}
+	{% include "partials/nav.html" %}
+	<div class="wrapper bg-white-translucent border-teal-solid light-shadow br-8">
+		{% block content %}{% endblock %}
+	</div>
+	{% include "partials/footer.html" %}
+	{% block scripts %}{% endblock %}
+</body>
+</html>

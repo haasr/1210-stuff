@@ -1,0 +1,49 @@
+{# Only has content when the controller passed us `received` (i.e. a form was just submitted). #}
+<!--
+	Modal: tabindex="-1" lets JavaScript move keyboard focus to the dialog
+	with .focus() when it opens, so screen readers announce it. Because it is
+	negative, Tab will not land on the dialog itself during normal navigation.
+-->
+<div class="modal" id="received-modal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="received-title">
+	<div class="modal-content modal-wide">
+		<button type="button" class="close-button" data-close aria-label="Close">&times;</button>
+		{% if received %}
+		<h2 id="received-title" class="text-primary">The server got it!</h2>
+
+		<div class="received-body">
+			<p>Your browser sent a <strong class="method-badge">{{ received.method }}</strong> request to:</p>
+			<code class="received-url">{{ received.url }}</code>
+
+			{% if received.method == 'GET' %}
+				<p>With GET, the form data travels <strong>in the URL</strong>, after the <code>?</code>:</p>
+				<code class="received-url">{{ received.query_string }}</code>
+			{% else %}
+				<p>With POST, the URL has <strong>no form data</strong>. It travels inside the <strong>body</strong> of the request:</p>
+				<code class="received-url">{{ received.body }}</code>
+			{% endif %}
+
+			<p>Flask's controller split that into these name/value pairs:</p>
+			<table class="received-table">
+				<thead><tr><th>name</th><th>value</th></tr></thead>
+				<tbody>
+				{% for name, values in received.fields.items() %}
+					<tr>
+						<td><code>{{ name }}</code></td>
+						<td>
+						{% for value in values %}
+							{% if value %}<code>{{ value }}</code>{% else %}<em>(empty)</em>{% endif %}{% if not loop.last %}<br>{% endif %}
+						{% endfor %}
+						</td>
+					</tr>
+				{% else %}
+					<tr><td colspan="2"><em>No fields were sent.</em></td></tr>
+				{% endfor %}
+				</tbody>
+			</table>
+			<p class="received-hint">Missing a field you expected? Unchecked boxes, unselected radios,
+			<code>disabled</code> inputs, and inputs with no <code>name</code> are never sent.</p>
+		</div>
+		<button type="button" class="modal-ok" data-close>Close</button>
+		{% endif %}
+	</div>
+</div>

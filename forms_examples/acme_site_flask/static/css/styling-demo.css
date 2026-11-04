@@ -1,0 +1,50 @@
+/* Each rule below is picked by a class on the <input> (see the form above). */
+
+/* 1. Rounded corners, padding, colored border */
+.tb-rounded {
+    padding: 10px 16px;
+    border: 2px solid #20aeba;
+    border-radius: 20px;
+    font-size: 1rem;
+}
+
+/* 2. Underline only: remove the box, keep the bottom border */
+.tb-underline {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 6px 2px;
+    border: none;
+    border-bottom: 2px solid #204a92;
+    background: transparent;
+    color: inherit;
+    font-size: 1.1rem;
+}
+
+/* 3. :focus is applied only while the cursor is in the box */
+.tb-focus:focus {
+    outline: none;
+    border-color: #20aeba;
+    background-color: #f2fdff;
+    box-shadow: 0 0 0 4px rgba(32, 174, 186, 0.35);
+}
+
+/* 4. ::placeholder styles the hint text */
+.tb-placeholder::placeholder {
+    color: #8a8a8a;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+
+/* 5. :valid / :invalid follow the type and required attributes.
+      :not(:placeholder-shown) waits until the user has typed something. */
+.tb-validate {
+    padding: 8px 10px;
+    border: 3px solid #bbb;
+    border-radius: 6px;
+}
+.tb-validate:not(:placeholder-shown):invalid {
+    border-color: #d9534f;
+}
+.tb-validate:not(:placeholder-shown):valid {
+    border-color: #2e9e5b;
+}

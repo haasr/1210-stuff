@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Acme Forms Lab{% endblock %}
+{% block content %}
+<section class="form-container">
+	<h1 class="text-primary">Forms Lab</h1>
+	<p>
+		A web page by itself is <strong>one-way</strong>: the server sends HTML and the browser shows it.
+		A <strong>form</strong> makes it <strong>two-way</strong>: the browser sends the user's input back to
+		the server, and a program on the server decides how to reply.
+	</p>
+	<p>Work through the lessons in order. Each one adds new form features.</p>
+
+	<ol class="lesson-list">
+	{% for item in lessons %}
+		<li>
+			<a href="{{ url_for(item.endpoint) }}">{{ item.title }}</a>
+			<span>{{ item.blurb }}</span>
+		</li>
+	{% endfor %}
+	</ol>
+
+	<h2 class="text-secondary">How does the server "receive" a form?</h2>
+	<ol>
+		<li>You click <strong>Submit</strong>. The browser gathers every named field into name/value pairs.</li>
+		<li>It sends a request to the URL in the form's <code>action</code>, using the form's <code>method</code>
+			(<code>GET</code> or <code>POST</code>).</li>
+		<li>Flask finds the <strong>route</strong> (a Python function) matching that URL. This function is the <strong>controller</strong>.</li>
+		<li>The controller reads the data and picks a <strong>template</strong> (HTML) to send back.</li>
+		<li>Our template shows a pop-up box listing exactly what the server received.</li>
+	</ol>
+	<p>
+		Every lesson has a <em>Peek at the controller</em> section at the bottom with the real Python
+		code that ran. This helper function, used by every lesson, builds the summary you see in the pop-up:
+	</p>
+	<pre class="code-block">{{ describe_source }}</pre>
+</section>
+{% endblock %}

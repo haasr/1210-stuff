@@ -1,0 +1,253 @@
+/* Style inputs, select elements and textareas */
+input[type=text],
+input[type=email],
+input[type=password],
+input[type=number],
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    resize: vertical;
+    font-size: 15px!important;
+}
+
+/* Enlarge the checkbox to make it more easily clickable. */
+input[type=checkbox] {
+    width: 2em;
+    height: 2em;
+    vertical-align: middle;
+}
+
+/* Style the label to display next to the inputs */
+label {
+    padding: 12px 12px 12px 0;
+    display: inline-block;
+    font-size: 1.1rem;
+}
+
+/* ----------------- Custom Switch/Slider ------------------ */
+/* From https://www.w3schools.com/howto/howto_css_switch.asp */
+
+/* The switch - the box around the slider */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+/* Hide default HTML checkbox */
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+/* The slider */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 8px;
+    background-color: #ccc;
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    -webkit-transition: .4s;
+    transition: .4s;
+}
+
+input:checked + .slider {
+    background-color: #2196F3;
+}
+
+input:focus + .slider {
+    box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+    -webkit-transform: translateX(26px);
+    -ms-transform: translateX(26px);
+    transform: translateX(26px);
+}
+/* ----------------- End of Switch/Slider ------------------ */
+
+.form-container {
+    border-radius: 5px;
+    background-color: rgba(219, 247, 255, 0.22);
+    padding: 5px 30px 10px 30px;
+    margin: 4vh auto 0;
+    word-wrap: break-word;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+/* Styles for terms of service box */
+.tos-box {
+    display: block;
+    padding: 1em;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    max-width: 800px;
+}
+
+/* Only use button not anchor tag (because missing href causes unpredictable keyboard behavior) */
+button.tos-hyperlink {
+    background: none;
+    border: none;
+    color: #0066CC;
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+    font-size: inherit;
+}
+
+.form-group-flex {
+    display: flex;
+    /* The flex property is actually a shorthand
+    that combines 3 separate properties: flex-grow,
+    flex-shrink, and flex-basis.
+    
+    Flex grow (https://www.w3schools.com/cssref/css3_pr_flex-grow.php)
+    and shrink (https://www.w3schools.com/cssref/css3_pr_flex-shrink.php)
+    are set to 0 here. Flex basis is to set the initial length of the child elements.
+    Setting it to auto lets it assume the length is equal to the length of the
+    flexible item.
+    */
+    flex: 0 0 auto;
+    /* Flex flow is also a shorthand for flex-direction and flex-wrap properties
+    in a single declaration.
+    
+    The first value is the flex-direction. "row" sets the horizontal axis as the
+    main axis so items are placed from left to right.
+
+    The second value is flex-wrap. "wrap" allows the items to wrap onto multiple
+    lines from top to bottom if the container's width is exceeded.
+    */
+    flex-flow: row;
+    align-items: center;
+    margin-bottom: 0;
+}
+
+/* Same as the form-group-flex rules besides margin */
+.button-group-grid {
+    display: grid;
+    /* Suitable for up to 3 buttons */
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    margin: 1.5em 12px 1em 25%;
+    gap: 1em;
+}
+
+/* Floating column for labels: 25% width */
+.col-25 {
+    float: left;
+    width: 25%;
+    margin-top: 6px;
+}
+
+/* Floating column for inputs: 75% width */
+.col-75 {
+    float: left;
+    width: 75%;
+    margin-top: 6px;
+}
+
+.col-75 textarea, textarea.col-75 {
+    /* Not sure why this is necessary, but it is to make it align with the TOS box */
+    margin-left: -14px;
+}
+
+/* Clear floats after the columns */
+.row:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+#submitBtn,
+#resetBtn {
+    display: inline-block;
+    width: 100px;
+    height: 40px;
+    margin: 0 10px;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+#submitBtn {
+    background-color: hsl(var(--clr-primary));
+}
+
+#resetBtn {
+    background-color: hsl(var(--clr-secondary));
+}
+
+
+#submitBtn:hover,
+#resetBtn:hover {
+    transition: .25s;
+    opacity: .8;
+}
+
+#submitBtn:hover {
+    background-color: hsl(var(--clr-primary-hover));
+}
+
+#resetBtn:hover {
+    background-color: hsl(var(--clr-secondary-hover));
+}
+
+/* This is called a media query! */
+/* When the screen is less than 800px wide, make the two
+   columns stack on top of each other */
+@media screen and (max-width: 800px) {
+    .col-25,
+    .col-75,
+    input[type=submit] {
+        width: 100%;
+        margin-top: 0;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    button.tos-hyperlink { color: #6bbcff!important; }
+
+    /* TODO: Re-style the slider for dark mode */
+    
+    /* Style inputs, select elements and textareas */
+    input[type=text],
+    input[type=email],
+    input[type=password],
+    input[type=number],
+    select,
+    textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box;
+        resize: vertical;
+        font-size: 15px!important;
+        background-color: hsl(var(--clr-dark))!important;
+        color: hsl(var(--clr-white))!important;
+    }
+}

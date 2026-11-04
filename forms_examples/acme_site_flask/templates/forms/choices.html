@@ -1,0 +1,81 @@
+{% extends "lesson.html" %}
+{% block intro %}
+<p>
+	<strong>Checkboxes</strong> allow 0, 1, or many choices. <strong>Radio buttons</strong> allow exactly one choice
+	from a group, and a group is made by giving every button in it the <strong>same <code>name</code></strong>.
+	A <code>&lt;fieldset&gt;</code> with a <code>&lt;legend&gt;</code> groups related choices visually.
+</p>
+{% endblock %}
+
+{% block form %}
+<form action="{{ url_for('choices') }}" method="get" class="simple-form">
+	<fieldset>
+		<legend>Which pets do you have?</legend>
+		<div class="choice">
+			<input type="checkbox" name="pet" id="pet-dog" value="dog" checked>
+			<label for="pet-dog">Dog</label>
+		</div>
+		<div class="choice">
+			<input type="checkbox" name="pet" id="pet-cat" value="cat">
+			<label for="pet-cat">Cat</label>
+		</div>
+		<div class="choice">
+			<input type="checkbox" name="pet" id="pet-fish" value="fish">
+			<label for="pet-fish">Fish</label>
+		</div>
+		<div class="choice">
+			<!-- No label! Try clicking the word "Hamster". -->
+			<input type="checkbox" name="pet" value="hamster"> Hamster
+		</div>
+	</fieldset>
+
+	<fieldset>
+		<legend>T-shirt size (required)</legend>
+		<div class="choice">
+			<input type="radio" name="size" id="size-s" value="small" required>
+			<label for="size-s">Small</label>
+		</div>
+		<div class="choice">
+			<input type="radio" name="size" id="size-m" value="medium">
+			<label for="size-m">Medium</label>
+		</div>
+		<div class="choice">
+			<input type="radio" name="size" id="size-l" value="large">
+			<label for="size-l">Large</label>
+		</div>
+	</fieldset>
+
+	<fieldset>
+		<legend>Delivery</legend>
+		<div class="choice">
+			<input type="radio" name="delivery" id="del-std" value="standard" checked>
+			<label for="del-std">Standard</label>
+		</div>
+		<div class="choice">
+			<input type="radio" name="delivery" id="del-exp" value="express">
+			<label for="del-exp">Express</label>
+		</div>
+	</fieldset>
+
+	<div class="choice">
+		<input type="checkbox" name="contact_ok" id="contact_ok">
+		<label for="contact_ok">You may email me about my order</label>
+	</div>
+
+	<p>
+		<input type="submit" value="Send">
+		<input type="reset" value="Clear">
+	</p>
+</form>
+{% endblock %}
+
+{% block notes %}
+<ul>
+	<li>Check several pets. The URL repeats <code>pet=</code> once for each one. The controller gets them as a list.</li>
+	<li>Uncheck everything and resubmit: no <code>pet</code> field is sent at all. A checkbox only sends a name/value pair <strong>when it is checked</strong>.</li>
+	<li>Click the <em>word</em> "Dog", then the word "Hamster". Only the labelled one toggles. That is what <code>for</code>/<code>id</code> buys you.</li>
+	<li>The three size buttons share <code>name="size"</code>, so choosing one un-chooses the others. Each has its own <code>value</code>, and that is what gets submitted.</li>
+	<li>The last checkbox has no <code>value</code> attribute, so when checked it sends the default value <code>on</code>.</li>
+	<li><code>checked</code> sets the default selection, and <strong>Clear</strong> returns to it.</li>
+</ul>
+{% endblock %}

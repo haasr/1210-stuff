@@ -1,0 +1,120 @@
+{% extends "lesson.html" %}
+{% block intro %}
+<p>
+	Everything from the earlier lessons, plus CSS layout so the labels and inputs line up on a desktop
+	and stack on a phone. Resize your browser window to see it respond.
+	This form uses <code>method="post"</code> because it collects personal information.
+</p>
+{% endblock %}
+
+{% block form %}
+<form id="contactForm" class="styled-form" action="{{ url_for('contact') }}" method="post">
+	<div class="form-group-flex">
+		<label class="col-25" for="first">First name: </label>
+		<input class="col-75" id="first" type="text" name="firstname" placeholder="First Name" autofocus required>
+	</div>
+
+	<div class="form-group-flex">
+		<label class="col-25" for="last">Last name: </label>
+		<input class="col-75" id="last" type="text" name="lastname" placeholder="Last Name" required>
+	</div>
+
+	<div class="form-group-flex">
+		<label class="col-25" for="email">Email: </label>
+		<input class="col-75" id="email" type="email" name="email" placeholder="Email Address" required>
+	</div>
+
+	<div class="form-group-flex">
+		<label class="col-25" for="phone">Phone: </label>
+		<input class="col-75" id="phone" type="tel" name="phone" placeholder="Telephone" maxlength="20">
+	</div>
+
+	<div class="form-group-flex">
+		<label class="col-25" for="topic">Topic: </label>
+		<select class="col-75" id="topic" name="topic">
+			<option value="general" selected>General question</option>
+			<option value="sales">Sales</option>
+			<option value="support">Support</option>
+		</select>
+	</div>
+
+	<div class="form-group-flex">
+		<label class="col-25" for="comments">Comments: </label>
+		<textarea class="col-75" id="comments" name="comments" rows="5" maxlength="500" placeholder="Please add your comments"></textarea>
+	</div>
+
+	<div class="form-group-flex">
+		<label class="col-25" for="tos">Terms of Service:</label>
+		<div class="col-75 tos-box">
+			<input id="tos" type="checkbox" name="tos" required aria-labelledby="tos-description">
+			<span id="tos-description">
+				I agree to the <button type="button" data-open-modal="tos-modal" class="tos-hyperlink">Terms of Service</button>.
+			</span>
+		</div>
+	</div>
+
+	<div class="button-group-grid">
+		<input class="text-light" id="submitBtn" type="submit" value="Submit">
+		<input class="text-light" id="resetBtn" type="reset" value="Reset">
+	</div>
+</form>
+
+<div class="modal" id="tos-modal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="tos-title">
+	<div class="modal-content">
+		<button type="button" class="close-button" data-close aria-label="Close">&times;</button>
+		<div class="modal-textbox-wrapper">
+			<div class="modal-textbox">
+				<h2 id="tos-title" class="text-secondary">Terms of Service ("Terms")</h2>
+				<h3>Last updated on 18 January, 2023.</h3>
+				These Terms govern your access to and use of ClassManager (the "Service") operated by Ryan Haas ("Ryan").
+				Note that ClassManager is not a business or a trademarked name, therefore, these Terms are not legally
+				binding. Rather, they explicate what I, Ryan, consider acceptable use of the Service and how I will use
+				data and files stored on the Service.
+				<h3>Acceptable Use Policy (AUP)</h3>
+				By registering an account as part of the Service, you agree to the following conditions.
+				<br>
+				<p style="margin-left: 12px;">1. You may not use the Service to violate the security or integrity of any network, computer or communications
+				system, software application, or network or computing device.</p>
+				<p style="margin-left: 12px;">2. You may not use the Service for storing personal files or materials. You may only
+				use the Service for storing educational files or materials and for facilitating education.</p>
+				<p style="margin-left: 12px;">3. You may export and download documents that you have created or uploaded
+				from your own user profile, however, you are strictly forbidden from attempting to export or download
+				internal system information, assets, or materials without my explicit permission.</p>
+				<h3>Privacy Policy</h3>
+				I (Ryan) will not share any user information whatsoever with any third parties.
+				<br>
+				<h4 style="font-style: italic;">Cookies</h4>
+				I currently do not use cookies but I reserve the right to implement cookies in the future for improving the
+				end-user's experience and for internal analytics (analytics that I would use to understand the general regions
+				from which I receive web traffic, the amount of unique website visits, the amount of traffic on particular
+				pages, average time spent on particular pages, average number of requests by time of day, etc.). In no case
+				would analytics cookies be used to store any personally identifiable information (PII), rather, I would be
+				using them to discover aggregate trends.
+				<br>
+				<h4 style="font-style: italic;">Personally Identifiable Information (PII)</h4>
+				Names and email addresses are the only explicit PII that is stored in this Service's internal database.
+				All internal data is secured and I will not share any PII stored in the database associated with any user's
+				account or any institution with any third parties.
+				<h3>Termination</h3>
+				I reserve the right to terminate a user's account access for any reason (of course I
+				do, this isn't a legal agreement), however, assuming you use the Service in accordance to my AUP (above),
+				I should not have any reason to do that.
+				<br>
+				<p style="margin-left: 12px;">In the event that I decide to end the Service, I will give advance notice to all users
+				and I will prompt users to export files or materials uploaded to or created within the Service. I intend to keep
+				this Service runnning as long as I receive donations that offset at least the majority of my server and domain
+				expenses.</p>
+			</div>
+		</div>
+	</div>
+</div>
+{% endblock %}
+
+{% block notes %}
+<ul>
+	<li>A second modal on this page (the Terms of Service) re-uses the same JavaScript and CSS as the "server received" pop-up.</li>
+	<li>The layout rules (<code>.col-25</code>, <code>.col-75</code>, and a <code>@media</code> query in <code>forms.css</code>) are what make the form stack on narrow screens. The HTML itself never changes.</li>
+	<li>The <code>&lt;meta name="viewport"&gt;</code> tag in <code>base.html</code> is what makes a phone use its real screen width.</li>
+	<li>The <code>name</code> attributes (<code>firstname</code>, <code>lastname</code>, ...) are the names the controller sees. The <code>id</code>s only link labels to inputs.</li>
+</ul>
+{% endblock %}
